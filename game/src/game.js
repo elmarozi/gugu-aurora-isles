@@ -149,8 +149,18 @@ function update(dt){
   for(const it of items){ if(!it.taken && dist(p,it)<46){ it.taken=true;
     if(it.kind==='fish'){ S.fish++; S.gold+=2; if(S.fish>=10)S.medals.add('Fish Friend'); }
     if(it.kind==='crystal'){ S.crystals++; S.gold+=5; if(S.crystals>=7)S.medals.add('Crystal Collector'); }
-    addScore(25,1); say(({fish:'🐟 Golden fish! +2 gold',crystal:'💎 Crystal! +5 gold',
-      pinecone:'🌰 Pinecone!',gear:'⚙️ Sled gear!'})[it.kind]);
+    addScore(25,1);
+    // Pickup toast carries the running collection total, so the long
+    // 60-fish / 28-crystal hunts always show how far along Gugu is;
+    // halfway and completion milestones pay a small gold bonus.
+    let toast = ({fish:'🐟 Golden fish! +2 gold  ('+S.fish+'/60)',
+      crystal:'💎 Crystal! +5 gold  ('+S.crystals+'/28)',
+      pinecone:'🌰 Pinecone!',gear:'⚙️ Sled gear!'})[it.kind];
+    if(it.kind==='fish' && (S.fish===30 || S.fish===60)){
+      S.gold+=25; toast='🎉 '+S.fish+' golden fish! Milestone bonus +25 gold'; }
+    if(it.kind==='crystal' && S.crystals===28){
+      S.gold+=50; toast='💎 All 28 crystals found! Bonus +50 gold'; }
+    say(toast);
     if(S.quest && S.quest.kind===it.kind) progress(1);
   }}
   for(const g of gates) if(!g.done&&dist(p,g)<60){ g.done=true; addScore(70,1);

@@ -1,16 +1,27 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Gugu: Aurora Isles — hand-in program for make.fun's open-world bounty.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// The game itself lives in game/ as plain static files (index.html plus two
+// classic scripts under game/src/), so it plays offline in any desktop
+// browser with zero libraries and zero network requests. Gugu, the crowned
+// Ice King penguin, roams a 3400x2500 arctic world split into five zones —
+// Ice Castle Town, Lantern Harbor, Frozen Lake, Aurora Peaks and Pinewood
+// Hollow — dotted with 14 named landmarks, 8 quest-giving NPCs and 60
+// golden fish. Twelve quests chain the zones together (light the harbor
+// lanterns, rescue lost chicks, ring the Summit Bell, and finally light the
+// Aurora Festival), while a sled toggle, sprint stamina, five garage
+// upgrades, snow wolves, thin-ice hazards, a day/night cycle with aurora
+// ribbons, and a golden click-to-route trail keep the crossing lively. A
+// full map (M) and a live minimap show zones, landmarks and the current
+// objective; progress, medals and upgrades persist in localStorage.
+//
+// This file only packages that game for judging: it copies game/ and
+// screenshots/ (four JPEGs — cover castle quest, map route, harbor
+// lanterns, aurora peaks) beside itself into the output directory and
+// writes dossier.json there via the vendored make.fun library, so the
+// judge's summary carries the game's text, file tree and screenshots.
+//
+// Local check before submitting (MAKEFUN_OUTPUT_DIR stands in for /output):
+//   mkdir -p /tmp/aurora-out && MAKEFUN_OUTPUT_DIR=/tmp/aurora-out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
