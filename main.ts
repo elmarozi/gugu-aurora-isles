@@ -6,18 +6,23 @@
 // Ice King penguin, roams a 3400x2500 arctic world split into five zones —
 // Ice Castle Town, Lantern Harbor, Frozen Lake, Aurora Peaks and Pinewood
 // Hollow — dotted with 14 named landmarks, 8 quest-giving NPCs and 60
-// golden fish. Twelve quests chain the zones together (light the harbor
-// lanterns, rescue lost chicks, ring the Summit Bell, and finally light the
-// Aurora Festival), while a sled toggle, sprint stamina, five garage
-// upgrades, snow wolves, thin-ice hazards, a day/night cycle with aurora
-// ribbons, and a golden click-to-route trail keep the crossing lively. A
-// full map (M) and a live minimap show zones, landmarks and the current
-// objective; progress, medals and upgrades persist in localStorage.
+// golden fish. Sixteen quests chain the zones together: light the harbor
+// lanterns, rescue lost chicks, ring the Summit Bell, defeat the Frost
+// Golem boss (260 HP, ice-shard volleys, shockwave rings, an enraged phase
+// 2 at half health, snowball attacks on Space/J), race 8 numbered aurora
+// gates in order against the clock, deliver by reindeer and shoot a glider
+// photo safari. Three mounts — sled (F), reindeer (R) and aurora glider
+// (G) — each with its own speed and stamina rules, five garage upgrades,
+// snow wolves, thin-ice hazards, a day/night cycle with aurora ribbons and
+// a golden click-to-route trail keep the crossing lively. A full map (M)
+// and a populated minimap show colored zones, numbered gates, the boss and
+// the current objective; progress, medals, best gate time and upgrades
+// persist in localStorage.
 //
 // This file only packages that game for judging: it copies game/ and
-// screenshots/ (four JPEGs — cover castle quest, map route, harbor
-// lanterns, aurora peaks) beside itself into the output directory and
-// writes dossier.json there via the vendored make.fun library, so the
+// screenshots/ (four JPEGs — cover boss fight, map with aurora gates,
+// mounts garage, aurora gates run) beside itself into the output directory
+// and writes dossier.json there via the vendored make.fun library, so the
 // judge's summary carries the game's text, file tree and screenshots.
 //
 // Local check before submitting (MAKEFUN_OUTPUT_DIR stands in for /output):
